@@ -137,6 +137,7 @@ name = "api"
 version = "0.1.0"
 source = { editable = "apps/api" }
 dependencies = [
+    { name = "cohere" },
     { name = "fastapi" },
     { name = "google-genai" },
     { name = "groq" },
@@ -145,12 +146,14 @@ dependencies = [
     { name = "openai" },
     { name = "pydantic" },
     { name = "pydantic-settings" },
+    { name = "pyyaml" },
     { name = "qdrant-client" },
     { name = "uvicorn" },
 ]
 
 [package.metadata]
 requires-dist = [
+    { name = "cohere", specifier = ">=5.21.1" },
     { name = "fastapi", specifier = ">=0.135.2" },
     { name = "google-genai", specifier = ">=1.69.0" },
     { name = "groq", specifier = ">=1.1.2" },
@@ -159,6 +162,7 @@ requires-dist = [
     { name = "openai", specifier = ">=2.30.0" },
     { name = "pydantic", specifier = ">=2.12.5" },
     { name = "pydantic-settings", specifier = ">=2.13.1" },
+    { name = "pyyaml", specifier = ">=6.0.3" },
     { name = "qdrant-client", specifier = ">=1.17.1" },
     { name = "uvicorn", specifier = ">=0.42.0" },
 ]
