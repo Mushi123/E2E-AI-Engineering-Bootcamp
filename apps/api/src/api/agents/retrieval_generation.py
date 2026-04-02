@@ -178,12 +178,13 @@ def rag_pipeline_wrapper(question, top_k=5):
 
     for item in result.get("references", []):
         payload = qdrant_client.query_points(
-            collection_name="Amazon-items-collection-01",
-            query=dummy_vector,
+            collection_name="Amazon-items-collection-01-hybrid-search",
+            query=dummy_vector, # we are not using semantic search here, just using the asin id index to retrieve suggestions
+            using="text-embedding-3-small",
             limit=1,
             with_payload=True,
             with_vectors=False,
-            query_filter=Filter(
+            query_filter=Filter( # leveraging the index we built on asin ids in the notebook
                 must=[
                     FieldCondition(
                         key="parent_asin",
