@@ -3,6 +3,8 @@ import openai
 from langsmith import traceable, get_current_run_tree
 import instructor
 from pydantic import BaseModel, Field
+from qdrant_client import models
+from qdrant_client.models import Filter, FieldCondition, MatchValue, VectorParams, Distance, SparseVectorParams, Modifier, PayloadSchemaType, PointStruct, Document, Prefetch, FusionQuery
 from qdrant_client.models import Filter, FieldCondition, MatchValue, Prefetch, Document
 from qdrant_client import models
 import numpy as np
@@ -46,8 +48,23 @@ def retrieve_data(query, qdrant_client, k=5):
     query_embedding = get_embedding(query)
 
     results = qdrant_client.query_points(
-        collection_name="Amazon-items-collection-01",
-        query=query_embedding,
+        collection_name="Amazon-items-collection-01-hybrid-search",
+        prefetch=[ # a list of queries that will be performed under the hood in qdrant engine.
+            Prefetch(
+                query=query_embedding,
+                using="text-embedding-3-small",
+                limit=20
+            ), 
+            Prefetch(
+                query=Document(
+                    text=query,
+                    model="qdrant/bm25"
+                ),
+                using="bm25",
+                limit=20
+            )
+        ],
+        query=models.RrfQuery(rrf=models.Rrf(weights=[1,1])),
         limit=k
     )
 
