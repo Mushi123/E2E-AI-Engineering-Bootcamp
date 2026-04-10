@@ -376,6 +376,7 @@ dependencies = [
 dev = [
     { name = "cohere" },
     { name = "langchain-openai" },
+    { name = "langgraph" },
     { name = "ragas" },
 ]
 
@@ -400,6 +401,7 @@ requires-dist = [
 dev = [
     { name = "cohere", specifier = ">=5.21.1" },
     { name = "langchain-openai", specifier = ">=1.1.12" },
+    { name = "langgraph", specifier = ">=1.1.4" },
     { name = "ragas", specifier = ">=0.4.3" },
 ]
 
